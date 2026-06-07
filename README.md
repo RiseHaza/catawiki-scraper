@@ -1,146 +1,107 @@
-[Catawiki Scraper](https://apify.com/scrapyspider/catawiki-scraper?fpr=data)
+[Catawiki Scraper](https://apify.com/saswave/catawiki-scraper?fpr=data)
 
-## Catawiki Lots Scraper
+## Catawiki Scraper – Apify Actor
 
-Scrapes Catawiki auction lot pages in bulk by lot ID range — no account or cookies required — and returns structured JSON with full lot details, bidding history, images, and auction metadata.
+Scrape Catawiki auctions for art, collectibles, and rare objects.
 
----
+Extract detailed product information, seller data, and auction metadata from search URLs.
 
-### Key highlights
+## 🚀 Overview
 
-- No Catawiki account or cookies needed
-- Scrapes any lot category: watches, art, collectibles, cars, jewelry, wine, and more
-- Extracts complete lot data: title, brand, model, year, condition, expert estimates, bids, and images
-- Full bidding history per lot via the Catawiki bids API
-- Handles millions of lots in configurable batch sizes
-- Outputs clean, structured JSON ready for analysis or export as CSV/Excel
+The Catawiki Scraper allows users to:
 
----
+- Collect artwork and collectible details from Catawiki auctions, including paintings, lithographs, sculptures, and more.
+- Extract seller information, including store name, URL, and seller ratings.
+- Track auction details: start/end time, reserve price, bidding status, and latest bid.
+- Retrieve object metadata: title, subtitle, category, dimensions, technique, condition, and images.
+- Output structured JSON for analytics, data aggregation, or marketplace research.
 
-### What data does it extract?
+This actor is ideal for collectors, art dealers, auction analysts, and market researchers.
 
-Each result contains:
+## ⚡ Features
 
-**Core lot info:** lot ID, lot URL, title, subtitle, description, source platform
+Scrape Catawiki search results for objects across categories: Art, Design, Jewelry, Collectibles, Cars, and more.
 
-**Specifications (where present):** brand, model, year of manufacture, case diameter, movement type, condition
+Retrieve detailed object info: artist, title, edition, technique, dimensions, condition, and signature.
 
-**Pricing & bidding:** current bid (EUR), bid count, expert estimate min/max, auction start/end time, auction status (active/closed)
+Access auction data: current bid, next quick bid, bidding start/end, reserve price status, and auction state.
 
-**Media:** main image URL, array of all additional image URLs (hosted on assets.catawiki.nl)
+Gather seller information: store name, profile link, professional status, and review scores.
 
-**Auction context:** auction name, categories, full raw bidding history
+Collect media assets: all object images with direct URLs.
 
-**Metadata:** favourite/watch count, SKU (if present in description), scraped timestamp
+Support real-time data extraction for ongoing auctions.
 
-Output is available as JSON, CSV, or Excel via the Apify dataset export.
+## 🔍 Use Cases
 
----
+Art Collectors & Dealers: Monitor auctions and identify valuable objects.
 
-### Use cases
+Auction Analysts: Analyze auction trends and bidding patterns.
 
-- **Auction market research:** Analyse price trends and expert estimate accuracy across thousands of lots in any Catawiki category
-- **Watch & collectibles valuation:** Build pricing datasets for vintage watches, coins, art, or other collectibles by scraping closed auction results
-- **Inventory monitoring:** Track open lots for specific brands or categories to monitor live auctions
-- **Data aggregation:** Bulk-collect Catawiki listings and images for catalogue enrichment or comparison databases
-- **Academic research:** Study bidding behaviour, bid count distributions, or estimate vs. realised price gaps at scale
-- **Lead generation:** Identify top sellers and categories for partnership or sourcing decisions
+Market Researchers: Collect pricing data and historical sales trends.
 
----
+Data Aggregators: Build databases of Catawiki listings for analytics.
 
-### How to use
+Investors in Collectibles: Track rare or limited-edition items for potential investment.
 
-1. Click **Try for free** above to open the Actor on Apify
-2. In the **Input** tab, set **Start Lot ID** and **End Lot ID** (find any lot ID in the Catawiki URL: `catawiki.com/en/l/101230001` → ID is `101230001`)
-3. Optionally adjust **Batch Size** (default 100,000 — lower for smaller memory footprint)
-4. Click **Start** and wait for the run to complete
-5. Download your results as JSON, CSV, or Excel from the **Output** tab
-
-> **Tip:** For large ranges (millions of lots), increase the Actor memory to 4 GB+ in the run settings.
-
----
-
-### Input parameters
-
-| Parameter | Type | Required | Default | Description |
-| --- | --- | --- | --- | --- |
-| `startLotId` | Integer | Yes | `90000000` | First Catawiki lot ID to scrape. Find it in any lot URL: `catawiki.com/en/l/101230001` |
-| `endLotId` | Integer | Yes | `101990000` | Last Catawiki lot ID to scrape (inclusive). Must be ≥ startLotId |
-| `batchSize` | Integer | No | `100000` | Number of lot IDs processed per crawler batch. Lower = less memory; higher = faster. Range: 1–1,000,000 |
-
----
-
-### Output example
+## 📦 Output example
 
 ```
 {
-  "lotData": {
-    "external_id": "101230002",
-    "external_url": "https://www.catawiki.com/en/l/101230002",
-    "source_platform": "Catawiki",
-    "title": "Omega - Seamaster Professional Chronograph 300m Date - 2006",
-    "subtitle": "Automatic - Stainless steel",
-    "description": "Omega Seamaster Professional Chronograph 300m, ref. 2599.80...",
-    "brand": "Omega",
-    "model": "Seamaster Professional Chronograph 300m Date",
-    "year": "2006",
-    "case_size": "42 mm",
-    "movement_type": "Automatic",
-    "condition": "Fair - major signs of wear",
-    "current_bid": null,
-    "bid_count": 50,
-    "estimate_min": 2700,
-    "estimate_max": 3000,
-    "currency": "EUR",
-    "auction_start_time": null,
-    "auction_end_time": null,
-    "main_image_url": "https://assets.catawiki.nl/assets/2025/12/24/2/7/2/272e92a8-3361-4650-99e4-8780e6d87048.jpg",
-    "additional_images": [
-      "https://assets.catawiki.nl/assets/2025/12/24/2/7/2/272e92a8-3361-4650-99e4-8780e6d87048.jpg",
-      "https://assets.catawiki.nl/assets/2025/12/24/a/b/c/abc12345-0000-0000-0000-000000000001.jpg"
-    ],
-    "status": "closed",
-    "sku": null,
-    "watch_count": 67,
-    "scrapedAt": "2026-04-14T04:50:17.629Z"
-  },
-  "biddingHistory": [],
-  "auction": { "title": "Watches & Accessories", "categories": [...] },
-  "Categories": "Watches & Accessories",
-  "auctionName": "Watches & Accessories",
-  "url": "https://www.catawiki.com/en/l/101230002"
+  "artiste": "",
+  "url": "https://www.catawiki.com/fr/l/93824667-bernard-buffet-1928-1999-toreador",
+  "obj_name": "Bernard Buffet (1928-1999) - Toréador",
+  "subtitle": "Lithographie - Signée dans la planche",
+  "images": [
+    "https://assets.catawiki.nl/assets/2022/4/27/d/e/5/de51428a-77d8-4d0a-95d1-551cf0e02b66.jpg",
+    "https://assets.catawiki.nl/assets/2022/4/27/d/d/2/dd2d27bb-4ec6-4a83-8d9b-8aab96c6db50.jpg",
+    "https://assets.catawiki.nl/assets/2022/4/27/9/2/3/923ee199-750b-47a7-a961-cbfe3ae4a906.jpg",
+    "https://assets.catawiki.nl/assets/2022/4/27/d/a/d/dad50bbb-3a94-418e-a201-baa3d92e51c4.jpg",
+    "https://assets.catawiki.nl/assets/2022/4/27/d/9/1/d91c5811-8da0-4403-9959-55a1c99f6535.jpg",
+    "https://assets.catawiki.nl/assets/2022/4/27/8/c/a/8cae8a6f-7c5b-4566-adf2-ff1b0aab586f.jpg",
+    "https://assets.catawiki.nl/assets/2022/4/27/5/1/f/51f921b4-0791-4926-ab1e-d6efeb52f7ee.jpg"
+  ],
+  "image": "https://assets.catawiki.nl/assets/2022/4/27/d/e/5/de51428a-77d8-4d0a-95d1-551cf0e02b66.jpg",
+  "last_bid": 0,
+  "currency": "EUR",
+  "bidding_start": "2025-02-21T11:00:00Z",
+  "bidding_end": "2025-03-01T19:00:00Z",
+  "reserve_price_met": false,
+  "im_latest_bidder": false,
+  "next_quick_bid": 100,
+  "is_sold": false,
+  "is_closed": false,
+  "auction_status": "open_now",
+  "category": "Gravures et multiples",
+  "description": "Bernard Buffet (1928-1999)  Toréador, 1967  Lithographie en six couleurs (atelier Mourlot) Gravée par Charles Sorlier d'après la peinture éponyme Signée dans la planche Sur papier fin 71 x 53 cm  REFERENCES : Catalogue raisonné Bernard Buffet Lithographe vol 1, référence #311  Excellent état",
+  "store_name": "Artfever",
+  "store_url": "https://www.catawiki.com/fr/u/1169901-artfever",
+  "low_estimate": 250,
+  "high_estimate": 300,
+  "favorite_count": 4,
+  "is_pro": true,
+  "country": "France",
+  "score": 100,
+  "score_positive": 718,
+  "score_negative": 0,
+  "score_reviews": 7168,
+  "estimate_range": "250 - 300",
+  "édition": "Édition limitée",
+  "vendu(e) par": "Galerie",
+  "titre de l'œuvre d'art": "Toréador",
+  "technique": "Lithographie",
+  "signature": "Signée dans la planche",
+  "condition": "Excellent état",
+  "hauteur": "71 cm",
+  "largeur": "53 cm",
+  "période": "1960-1970"
 }
 ```
 
----
+## 🛟 SUPPORT
 
-### Pricing
+Share your runs with the developer team and create issues on error to help us improve actor quality.
 
-This Actor is **free to use** — you only pay for Apify platform compute time and proxy usage.
+You might discover edge case we didn't test yet
 
-A typical run scraping 1,000 lots costs approximately $0.05–$0.15 in Apify platform credits, depending on proxy usage and lot page complexity.
-
-New Apify accounts receive $5 in free credits — enough for approximately 30,000–100,000 lot scrapes.
-
----
-
-### Technical notes
-
-- **No account needed:** This Actor does not require a Catawiki login or session cookies to operate
-- **Proxy:** Apify residential proxy is used automatically to bypass Catawiki's bot protection. Runs without a proxy will be blocked.
-- **Deleted/invalid lots:** Lots that no longer exist return no data and are skipped silently — this is normal for large ID ranges
-- **Rate limits:** Catawiki applies rate limiting. For very large ranges, use the default batch size (100,000) and run at default concurrency
-- **Bidding history:** Retrieved from the Catawiki buyer API (`/buyer/api/v3/lots/{id}/bids`) — may return empty for very old or deleted lots
-- **Active vs. closed lots:** The `status` field indicates whether a lot is still open for bidding. Expert estimates and bid counts are available for both
-- **Image URLs:** All images are hosted on `assets.catawiki.nl` and returned as full direct URLs
-
----
-
-### Support
-
-Have questions or found a bug? Reach out:
-
-- **Email:** [ScrapySpider@protonmail.com](mailto:ScrapySpider@protonmail.com)
-- **Website:** [ScrapySpider.com](https://ScrapySpider.com)
-- **Apify:** Open a support issue on this Actor page
-- **Response time:** Within 24–48 hours on weekdays
+We stay available anytime
